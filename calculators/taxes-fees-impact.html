@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Taxes & Fees Impact Calculator - See how taxes and expense ratios reduce your long-term investment returns">
+    <title>Taxes & Fees Impact Calculator - Investment Toolkit</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </button>
+    
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="../index.html" class="nav-logo">Investment Toolkit</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="../calculators/compound-growth.html" class="nav-link">Compound Growth</a></li>
+                <li><a href="../calculators/time-to-goal.html" class="nav-link">Time to Goal</a></li>
+                <li><a href="../calculators/investment-breakdown.html" class="nav-link">Breakdown</a></li>
+                <li><a href="../calculators/dca-calculator.html" class="nav-link">DCA</a></li>
+                <li><a href="../calculators/inflation-impact.html" class="nav-link">Inflation</a></li>
+                <li><a href="#" class="nav-link active">Taxes & Fees</a></li>
+                <li><a href="../education.html" class="nav-link">Education</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <header>
+            <div class="container">
+                <h1>Taxes & Fees Impact Calculator</h1>
+                <p class="subtitle">See how taxes and expense ratios reduce your long-term investment returns.</p>
+            </div>
+        </header>
+
+        <main>
+            <section class="calculator-card">
+                <h2>Investment Parameters</h2>
+                <p class="card-description">Enter your investment details to see the impact of taxes and fees on your returns.</p>
+                
+                <form id="taxesfees-form" novalidate>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="initial-investment">Initial Investment ($)</label>
+                            <input 
+                                type="number" 
+                                id="initial-investment" 
+                                name="initial-investment"
+                                min="0"
+                                step="0.01"
+                                placeholder="10000"
+                                required
+                                aria-describedby="initial-investment-error"
+                            >
+                            <span class="error-message" id="initial-investment-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="annual-contribution">Annual Contribution ($)</label>
+                            <input 
+                                type="number" 
+                                id="annual-contribution" 
+                                name="annual-contribution"
+                                min="0"
+                                step="0.01"
+                                placeholder="2000"
+                                required
+                                aria-describedby="annual-contribution-error"
+                            >
+                            <span class="error-message" id="annual-contribution-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="annual-return">Annual Return Rate (%)</label>
+                            <input 
+                                type="number" 
+                                id="annual-return" 
+                                name="annual-return"
+                                min="0"
+                                max="100"
+                                step="0.01"
+                                placeholder="7"
+                                required
+                                aria-describedby="annual-return-error"
+                            >
+                            <span class="error-message" id="annual-return-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tax-rate">Tax Rate on Gains (%)</label>
+                            <input 
+                                type="number" 
+                                id="tax-rate" 
+                                name="tax-rate"
+                                min="0"
+                                max="100"
+                                step="0.01"
+                                placeholder="15"
+                                required
+                                aria-describedby="tax-rate-error"
+                            >
+                            <span class="error-message" id="tax-rate-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expense-ratio">Annual Expense Ratio (%)</label>
+                            <input 
+                                type="number" 
+                                id="expense-ratio" 
+                                name="expense-ratio"
+                                min="0"
+                                max="10"
+                                step="0.01"
+                                placeholder="0.5"
+                                required
+                                aria-describedby="expense-ratio-error"
+                            >
+                            <span class="error-message" id="expense-ratio-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="investment-years">Duration (Years)</label>
+                            <input 
+                                type="number" 
+                                id="investment-years" 
+                                name="investment-years"
+                                min="1"
+                                max="100"
+                                step="1"
+                                placeholder="20"
+                                required
+                                aria-describedby="investment-years-error"
+                            >
+                            <span class="error-message" id="investment-years-error" role="alert"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="calculate-btn">Calculate Impact</button>
+                </form>
+
+                <div class="results" id="taxesfees-results" aria-live="polite" aria-atomic="true">
+                    <h3>Your Results</h3>
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <span class="result-label">Final Value (No Taxes/Fees)</span>
+                            <span class="result-value" id="no-drag-value">$0.00</span>
+                        </div>
+                        <div class="result-item highlight">
+                            <span class="result-label">Final Value (With Taxes/Fees)</span>
+                            <span class="result-value" id="with-drag-value">$0.00</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Total Lost to Taxes/Fees</span>
+                            <span class="result-value" id="total-lost">$0.00</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Percentage Lost</span>
+                            <span class="result-value" id="percent-lost">0.00%</span>
+                        </div>
+                    </div>
+
+                    <div class="strategy-winner">
+                        <p id="impact-text"></p>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h4>
+                            <svg class="chart-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                            Growth Comparison
+                        </h4>
+                        <canvas id="taxesFeesChart" role="img" aria-label="Growth comparison with and without taxes/fees chart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="homepage-footer">
+            <p>Made with ❤️ by Aladdin for investors.</p>
+        </footer>
+    </div>
+
+    <script src="../js/shared-utils.js"></script>
+    <script src="../js/taxes-fees-calculator.js"></script>
+</body>
+</html>

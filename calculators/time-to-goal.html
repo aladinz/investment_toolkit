@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Time-to-Goal Calculator - Discover how long it will take to reach your financial target">
+    <title>Time-to-Goal Calculator - Investment Toolkit</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </button>
+    
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="../index.html" class="nav-logo">Investment Toolkit</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="../calculators/compound-growth.html" class="nav-link">Compound Growth</a></li>
+                <li><a href="#" class="nav-link active">Time to Goal</a></li>
+                <li><a href="../calculators/investment-breakdown.html" class="nav-link">Breakdown</a></li>
+                <li><a href="../calculators/dca-calculator.html" class="nav-link">DCA</a></li>
+                <li><a href="../calculators/inflation-impact.html" class="nav-link">Inflation</a></li>
+                <li><a href="../calculators/taxes-fees-impact.html" class="nav-link">Taxes & Fees</a></li>
+                <li><a href="../education.html" class="nav-link">Education</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <header>
+            <div class="container">
+                <h1>Time-to-Goal Calculator</h1>
+                <p class="subtitle">Discover how long it will take to reach your financial target with consistent investing.</p>
+            </div>
+        </header>
+
+        <main>
+            <section class="calculator-card">
+                <h2>Goal Parameters</h2>
+                <p class="card-description">Enter your current situation and target goal to calculate the time required.</p>
+                
+                <form id="time-to-goal-form" novalidate>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="current-balance">Current Balance ($)</label>
+                            <input 
+                                type="number" 
+                                id="current-balance" 
+                                name="current-balance"
+                                min="0"
+                                step="0.01"
+                                placeholder="5000"
+                                required
+                                aria-describedby="current-balance-error"
+                            >
+                            <span class="error-message" id="current-balance-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ttg-monthly-contribution">Monthly Contribution ($)</label>
+                            <input 
+                                type="number" 
+                                id="ttg-monthly-contribution" 
+                                name="ttg-monthly-contribution"
+                                min="0"
+                                step="0.01"
+                                placeholder="500"
+                                required
+                                aria-describedby="ttg-monthly-contribution-error"
+                            >
+                            <span class="error-message" id="ttg-monthly-contribution-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ttg-annual-rate">Annual Interest Rate (%)</label>
+                            <input 
+                                type="number" 
+                                id="ttg-annual-rate" 
+                                name="ttg-annual-rate"
+                                min="0"
+                                max="100"
+                                step="0.01"
+                                placeholder="7"
+                                required
+                                aria-describedby="ttg-annual-rate-error"
+                            >
+                            <span class="error-message" id="ttg-annual-rate-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="target-amount">Target Amount ($)</label>
+                            <input 
+                                type="number" 
+                                id="target-amount" 
+                                name="target-amount"
+                                min="0"
+                                step="0.01"
+                                placeholder="100000"
+                                required
+                                aria-describedby="target-amount-error"
+                            >
+                            <span class="error-message" id="target-amount-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ttg-compounding-frequency">Compounding Frequency</label>
+                            <select 
+                                id="ttg-compounding-frequency" 
+                                name="ttg-compounding-frequency"
+                                required
+                            >
+                                <option value="12">Monthly</option>
+                                <option value="1">Yearly</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="calculate-btn">Calculate Time</button>
+                </form>
+
+                <div class="results" id="time-to-goal-results" aria-live="polite" aria-atomic="true">
+                    <h3>Time to Reach Your Goal</h3>
+                    <div class="results-grid">
+                        <div class="result-item highlight">
+                            <span class="result-label">Time Required</span>
+                            <span class="result-value" id="time-required">0 years, 0 months</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Total Contributions</span>
+                            <span class="result-value" id="ttg-total-contributions">$0.00</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Total Growth</span>
+                            <span class="result-value" id="ttg-total-growth">$0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h4>
+                            <svg class="chart-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                            Progress to Financial Goal
+                        </h4>
+                        <canvas id="goal-chart" role="img" aria-label="Progress toward financial goal chart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="homepage-footer">
+            <p>Made with ❤️ by Aladdin for investors.</p>
+        </footer>
+    </div>
+
+    <script src="../js/shared-utils.js"></script>
+    <script src="../js/time-to-goal.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Inflation Impact Calculator - See how inflation reduces the future purchasing power of your money">
+    <title>Inflation Impact Calculator - Investment Toolkit</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </button>
+    
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="../index.html" class="nav-logo">Investment Toolkit</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="../calculators/compound-growth.html" class="nav-link">Compound Growth</a></li>
+                <li><a href="../calculators/time-to-goal.html" class="nav-link">Time to Goal</a></li>
+                <li><a href="../calculators/investment-breakdown.html" class="nav-link">Breakdown</a></li>
+                <li><a href="../calculators/dca-calculator.html" class="nav-link">DCA</a></li>
+                <li><a href="#" class="nav-link active">Inflation</a></li>
+                <li><a href="../calculators/taxes-fees-impact.html" class="nav-link">Taxes & Fees</a></li>
+                <li><a href="../education.html" class="nav-link">Education</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <header>
+            <div class="container">
+                <h1>Inflation Impact Calculator</h1>
+                <p class="subtitle">See how inflation reduces the future purchasing power of your money.</p>
+            </div>
+        </header>
+
+        <main>
+            <section class="calculator-card">
+                <h2>Inflation Parameters</h2>
+                <p class="card-description">Enter your amount and inflation rate to see how purchasing power erodes over time.</p>
+                
+                <form id="inflation-form" novalidate>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="current-amount">Current Amount ($)</label>
+                            <input 
+                                type="number" 
+                                id="current-amount" 
+                                name="current-amount"
+                                min="0"
+                                step="0.01"
+                                placeholder="10000"
+                                required
+                                aria-describedby="current-amount-error"
+                            >
+                            <span class="error-message" id="current-amount-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="inflation-input-wrapper">
+                                <div class="input-with-button">
+                                    <label for="inflation-rate">Annual Inflation Rate (%)</label>
+                                    <div class="input-button-group">
+                                        <input 
+                                            type="number" 
+                                            id="inflation-rate" 
+                                            name="inflation-rate"
+                                            min="0"
+                                            max="100"
+                                            step="0.01"
+                                            placeholder="3.5"
+                                            required
+                                            aria-describedby="inflation-rate-error"
+                                        >
+                                        <button 
+                                            id="fetchInflationBtn" 
+                                            type="button" 
+                                            class="fetch-btn"
+                                            aria-label="Fetch latest inflation rate"
+                                            title="Click to fetch the latest U.S. inflation rate"
+                                        >
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="1 4 1 10 7 10"></polyline>
+                                                <polyline points="23 20 23 14 17 14"></polyline>
+                                                <path d="M20.49 9A9 9 0 0 0 5.64 5.64"></path>
+                                                <path d="M3.51 15A9 9 0 0 0 18.36 18.36"></path>
+                                            </svg>
+                                            Fetch Latest Rate
+                                        </button>
+                                    </div>
+                                </div>
+                                <span class="inflation-status" id="inflationStatus" role="status" aria-live="polite"></span>
+                            </div>
+                            <span class="error-message" id="inflation-rate-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inflation-years">Duration (Years)</label>
+                            <input 
+                                type="number" 
+                                id="inflation-years" 
+                                name="inflation-years"
+                                min="1"
+                                max="100"
+                                step="1"
+                                placeholder="10"
+                                required
+                                aria-describedby="inflation-years-error"
+                            >
+                            <span class="error-message" id="inflation-years-error" role="alert"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="calculate-btn">Calculate Inflation Impact</button>
+                </form>
+
+                <div class="results" id="inflation-results" aria-live="polite" aria-atomic="true">
+                    <h3>Your Results</h3>
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <span class="result-label">Current Value</span>
+                            <span class="result-value" id="current-value">$0.00</span>
+                        </div>
+                        <div class="result-item highlight">
+                            <span class="result-label">Inflation-Adjusted Value</span>
+                            <span class="result-value" id="future-value">$0.00</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Purchasing Power Lost</span>
+                            <span class="result-value" id="power-lost">$0.00</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Percentage Loss</span>
+                            <span class="result-value" id="loss-percent">0.00%</span>
+                        </div>
+                    </div>
+
+                    <div class="strategy-winner">
+                        <p id="impact-text"></p>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h4>
+                            <svg class="chart-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                            Purchasing Power Over Time
+                        </h4>
+                        <canvas id="inflation-chart" role="img" aria-label="Inflation impact on purchasing power over time chart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="homepage-footer">
+            <p>Made with ❤️ by Aladdin for investors.</p>
+        </footer>
+    </div>
+
+    <script src="../js/shared-utils.js"></script>
+    <script src="../js/inflation-calculator.js"></script>
+</body>
+</html>
